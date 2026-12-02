@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+.chat-shell { width: min(100%, 820px); height: min(850px, calc(100vh - 48px)); min-height: 440px; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid #e6e9f0; border-radius: 20px; box-shadow: 0 18px 60px #25314d12; }
+.chat-header { display: flex; align-items: center; gap: 12px; padding: 20px 24px; border-bottom: 1px solid #edf0f5; }
+.avatar { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #7666f4, #4a8df5); font-size: 24px; }
+h1 { margin: 0; font-size: 16px; }
+.chat-header p { margin: 3px 0 0; color: #7d8799; font-size: 13px; }
+.status { display: flex; align-items: center; gap: 7px; margin-left: auto; color: #627087; font-size: 12px; }
+.status span { width: 7px; height: 7px; border-radius: 50%; background: #30bd82; }
+.messages { flex: 1; overflow-y: auto; padding: 28px clamp(16px, 5vw, 48px); }
+.message { display: flex; margin: 0 0 18px; }
+.message.user { justify-content: flex-end; }
+.bubble { max-width: min(82%, 620px); padding: 13px 16px; border-radius: 16px; background: #f1f3f8; color: #263149; line-height: 1.6; overflow-wrap: anywhere; }
+.user .bubble { color: #fff; background: #635bdb; border-bottom-right-radius: 5px; }
+.assistant .bubble { border-bottom-left-radius: 5px; }
+.bubble p { margin: 0 0 10px; }
+.bubble p:last-child { margin-bottom: 0; }
+.bubble h1, .bubble h2, .bubble h3 { margin: 12px 0 7px; line-height: 1.3; }
+.bubble h1 { font-size: 1.25em; }
+.bubble h2 { font-size: 1.15em; }
+.bubble h3 { font-size: 1.05em; }
+.bubble ul, .bubble ol { margin: 8px 0; padding-left: 24px; }
+.bubble code { padding: 2px 5px; border-radius: 5px; background: #e4e7ef; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+.user .bubble code { background: #ffffff30; }
+.bubble pre { overflow-x: auto; margin: 10px 0 0; padding: 13px; border-radius: 10px; color: #e8eaf2; background: #202638; }
+.bubble pre code { padding: 0; color: inherit; background: none; }
+.bubble a { color: #5148c8; }
+.user .bubble a { color: #fff; }
+.typing .bubble { display: flex; gap: 5px; align-items: center; min-width: 62px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: #9099aa; animation: pulse 1s infinite ease-in-out; }
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes pulse { 50% { opacity: .35; transform: translateY(-3px); } }
+.composer { display: flex; align-items: flex-end; gap: 12px; margin: 0 24px; padding: 12px 12px 12px 18px; border: 1px solid #e2e6ee; border-radius: 15px; background: #fff; box-shadow: 0 4px 15px #29365208; }
+.composer:focus-within { border-color: #928bea; box-shadow: 0 0 0 3px #635bdb16; }
+textarea { flex: 1; max-height: 140px; resize: none; border: 0; outline: 0; color: #172033; background: transparent; font: inherit; line-height: 1.5; }
+textarea::placeholder { color: #9aa2b1; }
+.composer button { width: 40px; height: 40px; display: grid; flex: 0 0 auto; place-items: center; border: 0; border-radius: 12px; color: #fff; background: #635bdb; cursor: pointer; }
+.composer button:hover { background: #5148c8; }
+.composer button:disabled { opacity: .55; cursor: wait; }
+.composer svg { width: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.disclaimer { margin: 10px 0 17px; color: #9aa2b1; text-align: center; font-size: 11px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 560px) {
+  body { padding: 0; }
+  .chat-shell { width: 100%; height: 100dvh; min-height: 0; border: 0; border-radius: 0; }
+  .chat-header { padding: 16px; }
+  .messages { padding: 22px 16px; }
+  .bubble { max-width: 90%; }
+  .composer { margin: 0 12px; }
+  .disclaimer { margin-bottom: max(12px, env(safe-area-inset-bottom)); }
+}
