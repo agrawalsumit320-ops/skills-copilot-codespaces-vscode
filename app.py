@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request as FastAPIRequest, Response
@@ -61,11 +61,18 @@ def home() -> Response:
     return FileResponse(Path(__file__).with_name("static") / "index.html")
 
 
+def get_session_id(request: FastAPIRequest) -> str:
+    try:
+        return str(UUID(request.cookies.get("chat_session", "")))
+    except (AttributeError, TypeError, ValueError):
+        return str(uuid4())
+
+
 @app.post("/chat")
 def chat(body: ChatMessage, request: FastAPIRequest, response: Response) -> dict[str, str]:
     if not body.message.strip():
         raise HTTPException(status_code=422, detail="Message must not be empty.")
-    session_id = request.cookies.get("chat_session") or str(uuid4())
+    session_id = get_session_id(request)
     response.set_cookie(
         "chat_session",
         session_id,

@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import patch
 
 import app
+from fastapi import Request, Response
 
 
 class ChatEndpointTests(unittest.TestCase):
@@ -56,6 +57,32 @@ class ChatEndpointTests(unittest.TestCase):
             app.respond_to_message("Hi", "session-one")
 
         self.assertEqual(error.exception.status_code, 503)
+
+    @patch("app.respond_to_message", return_value="Hello!")
+    def test_replaces_invalid_session_cookie(self, _):
+        request = Request(
+            {
+                "type": "http",
+                "http_version": "1.1",
+                "method": "POST",
+                "scheme": "http",
+                "path": "/chat",
+                "raw_path": b"/chat",
+                "query_string": b"",
+                "headers": [(b"cookie", b"chat_session=not-a-uuid%0d%0aSet-Cookie%3Ainjected")],
+                "server": ("testserver", 80),
+                "client": ("testclient", 123),
+                "root_path": "",
+            }
+        )
+        response = Response()
+
+        app.chat(app.ChatMessage(message="Hi"), request, response)
+
+        cookie = response.headers["set-cookie"]
+        self.assertIn("HttpOnly", cookie)
+        self.assertNotIn("%0d", cookie.lower())
+        self.assertNotIn("Set-Cookie:injected", cookie)
 
 
 if __name__ == "__main__":
