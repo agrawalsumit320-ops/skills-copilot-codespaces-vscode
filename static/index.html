@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>AI Chat Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="chat-shell">
+      <header class="chat-header">
+        <div class="avatar" aria-hidden="true">✦</div>
+        <div>
+          <h1>AI Assistant</h1>
+          <p>Ask me anything</p>
+        </div>
+        <span class="status"><span></span> Online</span>
+      </header>
+      <section id="messages" class="messages" aria-live="polite" aria-label="Conversation">
+        <article class="message assistant">
+          <div class="bubble">Hi! I’m your AI assistant. How can I help today?</div>
+        </article>
+      </section>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="message-input">Your message</label>
+        <textarea id="message-input" name="message" rows="1" maxlength="4000" placeholder="Write a message..." required></textarea>
+        <button id="send-button" type="submit" aria-label="Send message">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3L3 11.5Zm8.3 2.2L21 3"/></svg>
+        </button>
+      </form>
+      <p class="disclaimer">AI can make mistakes. Check important information.</p>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
